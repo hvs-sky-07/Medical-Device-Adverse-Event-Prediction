@@ -2,7 +2,7 @@
 
 A logistic regression risk-screening model for 60,000 FDA MAUDE medical device reports, built in R and framed as a consultancy brief for a medical device safety team.
 
-![Safety risk matrix](images/risk_matrix.png)
+![Safety risk matrix](risk_matrix.png)
 
 ## Results at a glance
 
@@ -20,7 +20,9 @@ Safety teams need to know which reports are genuine adverse events and which are
 
 ## Data
 
-A 60,000-report sample of the U.S. FDA MAUDE database (34.8% adverse events). The sample is not included in this repository; see [`data/README.md`](data/README.md).
+The analysis uses a 60,000-report sample of the U.S. FDA [MAUDE](https://www.fda.gov/medical-devices/mandatory-reporting-requirements-manufacturers-importers-and-device-user-facilities/manufacturer-and-user-facility-device-experience-database-maude) (Manufacturer and User Facility Device Experience) database, with 29 variables, provided for the module.
+
+The module sample is not included in this repository. The public MAUDE files are available from the FDA. To run the script, place a CSV with the same variables at `data/student_15_data.csv` and run `adverse_event_logistic_regression.R` from the repository root.
 
 ## Approach
 
@@ -32,7 +34,7 @@ A 60,000-report sample of the U.S. FDA MAUDE database (34.8% adverse events). Th
 
 ## Key findings
 
-![Predictor importance](images/odds_ratio_importance.png)
+![Predictor importance](odds_ratio_importance.png)
 
 - All five hypotheses were supported.
 - Class 3 single-use devices used by lay users have adverse event rates above 75%, which makes them the clear surveillance priority.
@@ -46,21 +48,20 @@ R · tidyverse · caret · pROC · ggplot2 · gridExtra
 ## Repository structure
 
 ```
-├── R/adverse_event_logistic_regression.R   # cleaning, association tests, 3 models, evaluation
-├── data/README.md                          # data source and access
-├── report/                                 # full written report (PDF)
-└── images/                                 # figures used in this README
+├── adverse_event_logistic_regression.R
+├── Medical_Device_Adverse_Event_Prediction.pdf  # full written report
+└── *.png  # figures used in this README
 ```
 
 ## How to run
 
-1. Place the data file in `data/` (see [`data/README.md`](data/README.md)).
+1. Place the data file in a `data/` folder (see the Data section).
 2. Install the packages listed at the top of the script.
-3. Run `R/adverse_event_logistic_regression.R` from the repository root.
+3. Run `adverse_event_logistic_regression.R` from the repository root.
 
 ## Report
 
-The full report, including hypotheses, odds ratios with confidence intervals and the threshold analysis, is in [`report/`](report/Medical_Device_Adverse_Event_Prediction.pdf).
+The full report, including hypotheses, odds ratios with confidence intervals and the threshold analysis, is in [Medical_Device_Adverse_Event_Prediction.pdf](Medical_Device_Adverse_Event_Prediction.pdf).
 
 ---
 
